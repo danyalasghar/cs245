@@ -98,9 +98,24 @@
 
 = Question 2
 
-== (a)
-== (b)
+== (a)  
 
+== (b)
+#v(12pt)
+*$Gamma_2$ is inconsistent.*
+
+*Justification:* Suppose for the sake of contradiction that $Gamma_2$ is satisfiable, so there exists a domain $D$ and a valuation $v$ under which all four formulas in $Gamma_2$ evaluate to $1$:
+
+1. From $exists x_1 exists x_2 (P(x_1) and P(x_2) and not (x_1 approx x_2))$, there exist elements $a_1, a_2 in D$ such that $P(a_1)^v = 1$, $P(a_2)^v = 1$, and $a_1 != a_2$.
+2. From $exists x_1 exists x_2 (Q(x_1) and Q(x_2) and not (x_1 approx x_2))$, there exist elements $b_1, b_2 in D$ such that $Q(b_1)^v = 1$, $Q(b_2)^v = 1$, and $b_1 != b_2$.
+3. From $forall x (P(x) -> not Q(x))$, since $P(a_1)^v = 1$ and $P(a_2)^v = 1$, it follows that $Q(a_1)^v = 0$ and $Q(a_2)^v = 0$.
+4. Because $Q(b_1)^v = Q(b_2)^v = 1$ while $Q(a_1)^v = Q(a_2)^v = 0$, neither $b_1$ nor $b_2$ can be equal to $a_1$ or $a_2$. Hence $a_1, a_2, b_1, b_2$ are four pairwise distinct elements in $D$:
+   $ a_1 != a_2, quad b_1 != b_2, quad a_1 != b_1, quad a_1 != b_2, quad a_2 != b_1, quad a_2 != b_2 $
+5. Instantiating the fourth formula
+   $ forall x_1 forall x_2 forall x_3 forall x_4 ((x_1 approx x_2) or (x_2 approx x_3) or (x_3 approx x_4) or (x_1 approx x_3) or (x_1 approx x_4) or (x_2 approx x_4)) $
+   with $x_1 = a_1$, $x_2 = a_2$, $x_3 = b_1$, and $x_4 = b_2$, every disjunct evaluates to $0$, so the entire formula evaluates to $0$, contradicting that $v$ satisfies $Gamma_2$.
+
+Therefore, no valuation that satisfies $Gamma_2$, meaning $Gamma_2$ is unsatisfiable. By the completeness theorem it is inconsistent.
 
 #pagebreak()
 
@@ -111,132 +126,38 @@
 == (a)
 #v(12pt)
 
-- Premise 1: $not N arrow L$
-  - Clause: $N or L$
-
-- Premise 2: $N arrow (not S and not J)$
-  - Clauses: $not N or not S$, $not N or not J$
-
-- Premise 3: $not S arrow T$
-  - Clause: $S or T$
-
-- Premise 4: $L arrow (not T and not M)$
-  - Clauses: $not L or not T$, $not L or not M$
-
-- Premise 5: $S arrow not J$
-  - Clause: $not S or not J$
-
-- Premise 6: $not M arrow J$
-  - Clause: $M or J$
-
-- Negation of Conclusion: $not (T and M)$
-  - Clause: $not T or not M$
-
 #v(12pt)
 == (b)
 #v(12pt)
-
-#table(
-  columns: (auto, 1fr, 2fr, 2fr),
-  stroke: none,
-  align: (left, left, left, left),
-  [1.], [$N or L$], [Premise], [],
-  [2.], [$not N or not S$], [Premise], [],
-  [3.], [$not N or not J$], [Premise], [],
-  [4.], [$S or T$], [Premise], [],
-  [5.], [$not L or not T$], [Premise], [],
-  [6.], [$not L or not M$], [Premise], [],
-  [7.], [$not S or not J$], [Premise], [],
-  [8.], [$M or J$], [Premise], [],
-  [9.], [$not T or not M$], [Negation of conclusion], [$Sigma = {9}$],
-  [10.], [$not T or J$], [Resolvent of 9, 8], [$Sigma = {9, 10}$],
-  [11.], [$S or J$], [Resolvent of 10, 4], [$Sigma = {9, 10, 11}$],
-  [12.], [$not J$], [Resolvent of 11, 7], [$Sigma = {9, 10, 11, 12}$],
-  [13.], [$not T$], [Resolvent of 10, 12], [$Sigma = {9, 10, 11, 12, 13}$],
-  [14.], [$S$], [Resolvent of 13, 4], [$Sigma = {9, dots, 14}$],
-  [15.], [$not N$], [Resolvent of 14, 2], [$Sigma = {9, dots, 15}$],
-  [16.], [$L$], [Resolvent of 15, 1], [$Sigma = {9, dots, 16}$],
-  [17.], [$not M$], [Resolvent of 16, 6], [$Sigma = {9, dots, 17}$],
-  [18.], [$J$], [Resolvent of 17, 8], [$Sigma = {9, dots, 18}$],
-  [19.], [$bot$], [Resolvent of 18, 12], [$Sigma = {9, dots, 19}$],
-)
 
 #v(12pt)
 == (c)
 #v(12pt)
 
-The resolution procedure with the set-of-support strategy successfully derived the empty clause (contradiction $square$) from the premises and the negation of the conclusion. Because resolution refutation is sound and refutation complete, deriving $square$ shows that the premise clauses along with the negated conclusion form an unsatisfiable set. This proves that no truth assignment can make all premises true while making the conclusion false; therefore, the conclusion is a tautological consequence of the premises, and the argument is valid.
-
 #pagebreak()
 
 = Question 4
-
-#v(12pt)
-== (a)
-#v(12pt)
-$
-  S_1 =
-  {P, not Q, not R, S, not T}, {not Q}, {P, not R, not S}, {Q, R, not S}, {P, not Q, R, S, not T}, {not P, not Q, not S, not T}, \
-  {P, not Q, R, not T}, {Q, not R, S, T}, {not P, S}, {P, not Q, R, S}, {P, not Q, T}
-$
-#v(12pt)
-
-*Elim P*
-
-$
-  T_1 =
-  {P, not Q, not R, S, not T}^1, {P, not R, not S}^2, {P, not Q, R, S, not T}^3,
-  {not P, not Q, not S, not T}^4, {P, not Q, R, not T}^5, \ {not P, S}^6, {P, not Q, R, S}^7, {P, not Q, T}^8
-$
-
-$
-  U_1 =
-  {not Q, not R, S, not T}^(1,6), {not Q, not R, not S, not T}^(2,4), {not Q, R, S, not T}^(3,6), {not Q, R, not S, not T}^(4,5), {not Q, R, S, not T}^(5,6), \
-  {not Q, R, S}^(6,7), \{not Q, S, T}^(6,8)
-$
-
-$
-  S_2 = (S_1 - T_1) union U_1 = {not Q}, {Q, R, not S}, {Q, not R, S, T}, {not Q, not R, S, not T}, {not Q, not R, not S, not T}, \
-  {not Q, R, S, not T}, {not Q, R, not S, not T}, {not Q, R, S}, {not Q, S, T}
-$
 #v(12pt)
 
 
-*Elim Q*
 
-$
-  T_2 =
-  {not Q}^1, {Q, R, not S}^2, {Q, not R, S, T}^3, {not Q, not R, S, not T}^4, {not Q, not R, not S, not T}^5, {not Q, R, S, not T}^6,\ {not Q, R, not S, not T}^7, \{not Q, R, S}^8, {not Q, S, T}^9
-$
+Let $sum$ = ${P_1, P_2}$ where\
 
-$
-  U_2 =
-  {R, not S}^(1,2), {not R, S, T}^(1,3), {R, not S, not T}^(2,7), {not R, S, not T}^(3,4),{not R, S, T}^(3,9)
-$
+$P_1 =  exists x (Q(x) and forall y (P(y) -> R(x,y)))$\
 
-$
-  S_3 = (S_2 - T_2) union U_2 =
-  {R, not S}, {not R, S, T}, {R, not S, not T}, {not R, S, not T}
-$
-#v(12pt)
-
-*Elim R*
-
-$
-  T_3 =
-  {R, not S}^1, {not R, S, T}^2, {R, not S, not T}^3, {not R, S, not T}^4
-$
-
-$ U_3 = emptyset $
-
-$ S_4 = (S_3 - T_3) union U_3 = emptyset $
+$P_2 =  forall x (P(x) -> forall y(Q(y) and S(y) -> not R(y,x)))$\
 
 #v(12pt)
-== (b)
+
+We want to prove \
+
+$ sum tack.r exists x P(x) -> exists x not S(x)$\
+
 #v(12pt)
 
-In resolution refutation, an argument is valid if and only if the union of its premises and the negation of its conclusion is unsatisfiable (resolves to the empty clause $square$).
-Here, the DPP finished with $S_4 = emptyset$ without deriving $square$, proving that the clause set is satisfiable. This means there is a truth assignment in which all original premises evaluate to true while the conclusion evaluates to false, providing a counterexample that renders the argument invalid.
+Let $ sum prime=sum$
+
+ 
 
 #pagebreak()
 
@@ -297,10 +218,50 @@ $forall x forall y (not P(x) or not P(y) or R(x, y))$
 == (iii)
 #v(12pt)
 
+*Premise 1:* \ (no universal quantifiers to eliminate)  \
+$P(b) and not Q(b, a)$
+
+*Premise 2:*\
+(drop    $forall y$)\
+$P(c) and (not P(y) or not R(c, y) or Q(y, a))$
+
+
+*Negated Conclusion:* \
+(drop    $forall y$ and $forall x$)\
+$not P(x) or not P(y) or R(x, y) $
+
 #v(12pt)
 == (iv)
 #v(12pt)
 
+*Premise 1:* \
+$P(b) and not Q(b, a)$
+
+Clauses: ${P(b)}, {not Q(b, a)}$
+
+*Premise 2:*\
+$P(c) and (not P(y) or not R(c, y) or Q(y, a))$
+
+Clauses: ${P(c)}, {not P(y), not R(c, y), Q(y, a)}$
+
+*Negated Conclusion:* \
+$not P(x) or not P(y) or R(x, y) $
+
+Clauses: ${not P(x), not P(y), R(x, y)}$
+
+
 #v(12pt)
 == (v)
 #v(12pt)
+1. $P(b)$ (from premise 1)
+2. $not Q(b, a)$ (from premise 1)
+3. $P(c)$ (from premise 2)
+4. $not P(y) or not R(c, y) or Q(y, a)$ (from premise 2)
+5. $not P(u) or not P(v) or R(u, v)$ (from negation of conclusion)
+6. $not P(b) or not R(c, b) or Q(b, a)$ (4 with $y := b$)
+7. $not P(b) or not R(c, b)$ (Resolve 2 and 6)
+8. $not R(c, b)$ (Resolve 1 and 7)
+9. $not P(c) or not P(b) or R(c, b)$ (5 with $u := c$, $v := b$)
+10. $not P(c) or not P(b)$ (Resolve 8 and 9)
+11. $not P(b)$ (Resolve 3 and 10)
+12. $square$ (Resolve 1 and 11)
